@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vibe Coder — портфолио web creator / AI-first digital designer. Сайты, интерфейсы и digital-проекты с характером." />
+  <meta name="keywords" content="vibe coder, портфолио, веб-дизайн, AI, лендинги, digital" />
+  <meta name="author" content="Vibe Coder" />
+  <title>Vibe Coder — Portfolio / Web & AI Experiences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/vibe-coder.css" />
+</head>
+<body class="scanlines">
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor" aria-hidden="true"></div>
+
+  <!-- Ambient -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- Neural network background -->
+  <div class="neural-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.6"/>
+          <stop offset="50%" stop-color="#ff00aa" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#0088ff" stop-opacity="0.6"/>
+        </linearGradient>
+      </defs>
+      <g class="links">
+        <line class="link" x1="100" y1="150" x2="300" y2="200" stroke-dasharray="4 4"/>
+        <line class="link" x1="300" y1="200" x2="500" y2="120" stroke-dasharray="4 4"/>
+        <line class="link" x1="500" y1="120" x2="700" y2="250" stroke-dasharray="4 4"/>
+        <line class="link" x1="700" y1="250" x2="900" y2="180" stroke-dasharray="4 4"/>
+        <line class="link" x1="900" y1="180" x2="1100" y2="300" stroke-dasharray="4 4"/>
+        <line class="link" x1="200" y1="400" x2="400" y2="350" stroke-dasharray="4 4"/>
+        <line class="link" x1="400" y1="350" x2="600" y2="450" stroke-dasharray="4 4"/>
+        <line class="link" x1="600" y1="450" x2="800" y2="380" stroke-dasharray="4 4"/>
+        <line class="link" x1="800" y1="380" x2="1000" y2="500" stroke-dasharray="4 4"/>
+        <line class="link" x1="150" y1="600" x2="350" y2="550" stroke-dasharray="4 4"/>
+        <line class="link" x1="350" y1="550" x2="550" y2="650" stroke-dasharray="4 4"/>
+        <line class="link" x1="550" y1="650" x2="750" y2="580" stroke-dasharray="4 4"/>
+        <line class="link" x1="300" y1="200" x2="400" y2="350" stroke-dasharray="4 4"/>
+        <line class="link" x1="500" y1="120" x2="600" y2="450" stroke-dasharray="4 4"/>
+        <line class="link" x1="700" y1="250" x2="800" y2="380" stroke-dasharray="4 4"/>
+      </g>
+      <g class="nodes">
+        <circle class="node" cx="100" cy="150" r="3"/>
+        <circle class="node" cx="300" cy="200" r="3"/>
+        <circle class="node" cx="500" cy="120" r="3"/>
+        <circle class="node" cx="700" cy="250" r="3"/>
+        <circle class="node" cx="900" cy="180" r="3"/>
+        <circle class="node" cx="1100" cy="300" r="3"/>
+        <circle class="node" cx="200" cy="400" r="3"/>
+        <circle class="node" cx="400" cy="350" r="3"/>
+        <circle class="node" cx="600" cy="450" r="3"/>
+        <circle class="node" cx="800" cy="380" r="3"/>
+        <circle class="node" cx="1000" cy="500" r="3"/>
+        <circle class="node" cx="150" cy="600" r="3"/>
+        <circle class="node" cx="350" cy="550" r="3"/>
+        <circle class="node" cx="550" cy="650" r="3"/>
+        <circle class="node" cx="750" cy="580" r="3"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <span class="logo-icon">VC</span>
+        VIBE<span class="text-gradient">CODER</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" data-section="about">Обо мне</a></li>
+        <li><a href="#services" data-section="services">Услуги</a></li>
+        <li><a href="#projects" data-section="projects">Проекты</a></li>
+        <li><a href="#stack" data-section="stack">Стек</a></li>
+        <li><a href="#contact" data-section="contact">Контакт</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary nav-cta">Обсудить</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#about">Обо мне</a>
+    <a href="#services">Услуги</a>
+    <a href="#projects">Проекты</a>
+    <a href="#stack">Стек</a>
+    <a href="#contact">Контакт</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <p class="hero-eyebrow">Vibe Coder / Portfolio / Web & AI Experiences</p>
+          <h1>
+            Я делаю сайты, интерфейсы и digital-проекты,
+            <span class="highlight">которые выглядят как вайб, а работают как система</span>
+          </h1>
+          <p class="hero-desc">
+            Не просто что-то сверстать, а собрать ощущение, стиль, логику и подачу так,
+            чтобы проект хотелось открыть, листать и запомнить.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Посмотреть проекты</a>
+            <a href="#contact" class="btn btn-ghost">Обсудить задачу</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="hero-visual-inner">
+            <div class="cyber-grid" aria-hidden="true"></div>
+            <div class="ai-ring ai-ring-3" aria-hidden="true"></div>
+            <div class="ai-ring ai-ring-2" aria-hidden="true"></div>
+            <div class="ai-ring ai-ring-1" aria-hidden="true"></div>
+            <div class="ai-core" id="aiCore" aria-hidden="true"></div>
+            <div class="float-card float-card-1 glass">NEURAL UI</div>
+            <div class="float-card float-card-2 glass">AI-FIRST</div>
+            <div class="float-card float-card-3 glass">VIBE CODE</div>
+            <div class="float-card float-card-4 glass">CYBER WEB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-line" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label reveal">01 — Обо мне</p>
+      <h2 class="section-title reveal">Я не просто пишу код —<br>я собираю впечатление</h2>
+      <div class="about-grid">
+        <div class="about-text reveal reveal-delay-1">
+          <p>Я работаю на стыке кода, визуала, UX и AI-инструментов.</p>
+          <p>Для меня сайт — это не набор блоков. Это ощущение от проекта, ритм, подача, структура и то, как человек чувствует себя внутри интерфейса.</p>
+          <ul class="about-list">
+            <li>лендинги</li>
+            <li>портфолио</li>
+            <li>промо-страницы</li>
+            <li>интерфейсы</li>
+            <li>спецпроекты</li>
+            <li>digital-концепты</li>
+            <li>AI-first сайты и продукты</li>
+          </ul>
+          <p>Мой подход — сделать быстро, красиво и не бездумно. Чтобы проект не выглядел как очередной шаблон, собранный без вкуса и идеи.</p>
+        </div>
+        <div class="about-cards reveal reveal-delay-2">
+          <div class="about-mini-card glass">
+            <strong>КОД + ВИЗУАЛ</strong>
+            Стык технологий и эстетики
+          </div>
+          <div class="about-mini-card glass">
+            <strong>UX + AI</strong>
+            Нейросети как усилитель идей
+          </div>
+          <div class="about-mini-card glass">
+            <strong>СКОРОСТЬ</strong>
+            Быстрый запуск без потери качества
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <p class="section-label reveal">02 — Что я делаю</p>
+      <h2 class="section-title reveal">Digital-услуги<br>с характером</h2>
+      <div class="services-grid">
+        <article class="service-card glass reveal">
+          <p class="service-num">01</p>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="19" cy="12" r="2"/></svg>
+          <h3>Лендинги</h3>
+          <p>Сайты, которые не просто есть, а собирают внимание, держат ритм и ведут человека по смыслу.</p>
+        </article>
+        <article class="service-card glass reveal reveal-delay-1">
+          <p class="service-num">02</p>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg>
+          <h3>Портфолио и личные сайты</h3>
+          <p>Страницы, которые показывают не только работы, но и стиль, характер и уровень.</p>
+        </article>
+        <article class="service-card glass reveal reveal-delay-2">
+          <p class="service-num">03</p>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <h3>Визуальные концепты</h3>
+          <p>Когда нужен не просто сайт, а ощущение: атмосфера, характер, настроение, подача.</p>
+        </article>
+        <article class="service-card glass reveal">
+          <p class="service-num">04</p>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 014 4c0 1.5-.8 2.8-2 3.5V12h4v2h-4v4h-2v-4H8v-2h4V9.5A4 4 0 0112 2z"/><circle cx="12" cy="18" r="1"/></svg>
+          <h3>AI + Web</h3>
+          <p>Использую нейросети как инструмент ускорения и усиления идей, а не как замену мышлению.</p>
+        </article>
+        <article class="service-card glass reveal reveal-delay-1">
+          <p class="service-num">05</p>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+          <h3>UX и структура</h3>
+          <p>Продумываю, как человек читает, куда смотрит, где теряется и где принимает решение.</p>
+        </article>
+        <article class="service-card glass reveal reveal-delay-2">
+          <p class="service-num">06</p>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <h3>Быстрый запуск</h3>
+          <p>Могу собрать сильную первую версию быстро, без месяцев бесконечных согласований.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <p class="section-label reveal">03 — Процесс</p>
+      <h2 class="section-title reveal" style="text-align:center">Как я работаю</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <h3>Сначала вайб</h3>
+          <p>Я смотрю не только на задачу, но и на ощущение, которое должен передавать проект.</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-1">
+          <span class="timeline-dot"></span>
+          <h3>Потом структура</h3>
+          <p>Красивый сайт без логики — это просто красивая обёртка. Поэтому я собираю смысл, сценарий и путь пользователя.</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <span class="timeline-dot"></span>
+          <h3>Потом реализация</h3>
+          <p>Когда есть стиль и логика, проект собирается быстрее, точнее и выглядит сильно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label reveal">04 — Проекты</p>
+      <h2 class="section-title reveal">Избранные проекты</h2>
+      <div class="projects-grid">
+        <article class="project-card glass reveal">
+          <div class="project-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>AI Landing Experience</h3>
+            <p>Лендинг для digital-продукта с акцентом на атмосферу, скорость восприятия и современный визуал.</p>
+            <div class="project-tags">
+              <span>структура</span><span>тексты</span><span>дизайн</span><span>сборка</span>
+            </div>
+          </div>
+        </article>
+        <article class="project-card glass reveal reveal-delay-1">
+          <div class="project-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>Portfolio for Creative Expert</h3>
+            <p>Личный сайт-портфолио, который показывает не только кейсы, но и стиль человека.</p>
+            <div class="project-tags">
+              <span>позиционирование</span><span>подача</span><span>ритм</span><span>упаковка</span>
+            </div>
+          </div>
+        </article>
+        <article class="project-card glass reveal">
+          <div class="project-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>Bot & Funnel Page</h3>
+            <p>Промо-страница под воронку и digital-продукт с акцентом на конверсию и лёгкость восприятия.</p>
+            <div class="project-tags">
+              <span>логика</span><span>тексты</span><span>CTA</span><span>каркас</span>
+            </div>
+          </div>
+        </article>
+        <article class="project-card glass reveal reveal-delay-1">
+          <div class="project-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>Concept Site for AI Creator</h3>
+            <p>Сайт с упором на трендовую подачу, сильный первый экран и ощущение: «это хочется переслать».</p>
+            <div class="project-tags">
+              <span>creative direction</span><span>структура</span><span>концепция</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="container">
+      <p class="section-label reveal">05 — Почему я</p>
+      <div class="why-layout">
+        <p class="why-big reveal" aria-hidden="true">VIBE<br>CODE<br>AI</p>
+        <div class="why-content reveal reveal-delay-1">
+          <h2 class="section-title">Почему ко мне идут<br>не просто за кодом</h2>
+          <p>Потому что я умею видеть проект целиком.</p>
+          <p>Не только как это собрать, но и как это подать, как это будет восприниматься, где человек зацепится взглядом, что запомнит, почему это будет выглядеть дороже, чем стоит.</p>
+          <div class="why-pillars">
+            <div class="why-pillar glass"><strong>ЭСТЕТИКА</strong>Визуальный вкус и атмосфера</div>
+            <div class="why-pillar glass"><strong>СТРУКТУРА</strong>Логика и сценарий</div>
+            <div class="why-pillar glass"><strong>DIGITAL</strong>Современное мышление</div>
+            <div class="why-pillar glass"><strong>СКОРОСТЬ</strong>Быстрый сильный запуск</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="container stack-wrap">
+      <p class="section-label reveal" style="justify-content:center">06 — Инструменты</p>
+      <h2 class="section-title reveal">Стек</h2>
+      <div class="stack-badges reveal">
+        <span class="badge glass">ChatGPT</span>
+        <span class="badge glass">Cursor</span>
+        <span class="badge glass">HTML</span>
+        <span class="badge glass">CSS</span>
+        <span class="badge glass">JavaScript</span>
+        <span class="badge glass">React</span>
+        <span class="badge glass">Tailwind</span>
+        <span class="badge glass">Framer Motion</span>
+        <span class="badge glass">Figma</span>
+        <span class="badge glass">Tilda</span>
+        <span class="badge glass">Webflow</span>
+        <span class="badge glass">Custom Code</span>
+        <span class="badge glass">Telegram Bots</span>
+        <span class="badge glass">AI Tools</span>
+      </div>
+      <p class="stack-note reveal reveal-delay-1">
+        Но если честно — главный инструмент не стек, а вкус, насмотренность и умение собирать цельное впечатление.
+      </p>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section id="audience">
+    <div class="container">
+      <p class="section-label reveal">07 — Для кого</p>
+      <h2 class="section-title reveal">Подойдёт тем, кому нужен<br>сайт с характером</h2>
+      <div class="audience-grid">
+        <div class="audience-item glass reveal"><span>экспертам и специалистам</span></div>
+        <div class="audience-item glass reveal reveal-delay-1"><span>креаторам и авторам</span></div>
+        <div class="audience-item glass reveal reveal-delay-2"><span>digital-проектам и стартапам</span></div>
+        <div class="audience-item glass reveal"><span>AI-продуктам и tech-командам</span></div>
+        <div class="audience-item glass reveal reveal-delay-1"><span>студиям и агентствам</span></div>
+        <div class="audience-item glass reveal reveal-delay-2"><span>тем, кто не хочет шаблонную безликую страницу</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFEST -->
+  <section class="manifest" id="manifest">
+    <div class="particles" aria-hidden="true" id="particles"></div>
+    <div class="container">
+      <p class="manifest-text reveal">
+        Хороший сайт — это не когда «нормально сверстано».<br><br>
+        Это когда у проекта появляется <em>энергия</em>, <em>форма</em> и ощущение, что он <em>живой</em>.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-section glass reveal">
+        <div class="container-inner">
+          <h2>Если тебе нужен сайт, который выглядит сильно и ощущается современно — давай соберём</h2>
+          <p>Могу помочь с концепцией, структурой, упаковкой и реализацией. От первого вайба до готовой страницы.</p>
+          <div class="cta-actions">
+            <a href="https://t.me/yourname" class="btn btn-primary" target="_blank" rel="noopener">Написать мне</a>
+            <a href="#projects" class="btn btn-ghost">Посмотреть работы</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-contacts">
+          <p><strong style="font-family:var(--font-display);color:var(--neon-cyan)">Контакты</strong></p>
+          <p>Telegram: <a href="https://t.me/yourname">@yourname</a></p>
+          <p>Email: <a href="mailto:hello@yourmail.com">hello@yourmail.com</a></p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#">Behance</a></li>
+          <li><a href="#">Dribbble</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Notion</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+        <p class="footer-copy">© 2026 Vibe Coder — Web & AI Experiences. Собрано с вайбом.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#contact" class="btn btn-primary sticky-cta">Написать</a>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+      document.querySelectorAll('a, button, .service-card, .project-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+      });
+      function animateCursor() {
+        cursorX += (mouseX - cursorX) * 0.15;
+        cursorY += (mouseY - cursorY) * 0.15;
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+    }
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      const open = burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+      mobileMenu.setAttribute('aria-hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    mobileMenu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Active nav section
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+    const observerNav = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.dataset.section === id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach((s) => observerNav.observe(s));
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // Hero parallax / mouse reactive glow
+    const aiCore = document.getElementById('aiCore');
+    const heroVisual = document.querySelector('.hero-visual');
+    if (heroVisual && aiCore) {
+      heroVisual.addEventListener('mousemove', (e) => {
+        const rect = heroVisual.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) / 30;
+        const y = (e.clientY - rect.top - rect.height / 2) / 30;
+        aiCore.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+      });
+      heroVisual.addEventListener('mouseleave', () => {
+        aiCore.style.transform = 'translate(-50%, -50%)';
+      });
+    }
+
+    // Magnetic buttons
+    document.querySelectorAll('.btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    // Service card tilt
+    document.querySelectorAll('.service-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Manifest particles
+    const particlesContainer = document.getElementById('particles');
+    if (particlesContainer) {
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 8 + 's';
+        p.style.animationDuration = 6 + Math.random() * 6 + 's';
+        particlesContainer.appendChild(p);
+      }
+    }
+
+    // Smooth scroll polyfill for older browsers
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
